@@ -1,0 +1,4 @@
+node_modules/
+.env
+*.pptx
+dist-web/
