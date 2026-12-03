@@ -12,11 +12,9 @@ Web-App, die aus deinen Unterrichtsmaterialien eine fertige PowerPoint-Präsenta
    dann **PowerPoint herunterladen** (.pptx, bearbeitbar in PowerPoint, Keynote, Google Slides, LibreOffice).
 
 ## Online-Version (ohne Server)
-Der Ordner `docs/` enthält die fertige Browser-Version für GitHub Pages
-(neu bauen mit `./scripts/build-web.sh docs`).
-
 `./scripts/build-web.sh` baut nach `dist-web/` eine Version, die komplett im Browser läuft
-(veröffentlicht als Claude-Artefakt: KI über das eigene Claude-Konto, Download der .pptx direkt im Browser).
+(als Claude-Artefakt: KI über das eigene Claude-Konto; als öffentliche Website: KI mit eigenem, kostenlosem
+Gemini-Schlüssel aus Google AI Studio, der nur im Browser gespeichert wird – sonst Offline-Modus).
 
 ## Starten (Server-Version)
 ```bash
