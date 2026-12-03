@@ -1,10 +1,10 @@
 // Browser-Version: KI über das Claude-Konto (als Claude-Artefakt) oder über einen eigenen Gemini-Schlüssel
 // (öffentliche Website). Ohne beides: Offline-Generator.
-import { THEMES, SUBJECTS, LAYOUTS } from './lib/options.js';
-import { SYSTEM, settingsText } from './lib/prompt.js';
-import { generateFallback } from './lib/fallback.js';
-import { buildPptx } from './lib/pptx.js';
-import { extractFiles } from './extract-web.js';
+import { THEMES, SUBJECTS, LAYOUTS } from './lib/options.js?v=20261203204837';
+import { SYSTEM, settingsText } from './lib/prompt.js?v=20261203204837';
+import { generateFallback } from './lib/fallback.js?v=20261203204837';
+import { buildPptx } from './lib/pptx.js?v=20261203204837';
+import { extractFiles } from './extract-web.js?v=20261203204837';
 
 const cap = (name) => (window.claude?.use ? window.claude.use(name).catch(() => null) : Promise.resolve(null));
 const samplePromise = cap('sample');

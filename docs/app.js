@@ -1,4 +1,4 @@
-import * as backend from './backend.js';
+import * as backend from './backend.js?v=20261203204837';
 
 const $ = (id) => document.getElementById(id);
 const state = { materials: [], images: [], subject: 'allgemein', theme: 'klassisch', deck: null, logo: null, options: null };

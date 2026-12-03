@@ -1,5 +1,5 @@
 // Baut aus dem Foliensatz (JSON) eine echte .pptx-Datei mit dem gewählten Design.
-import { THEMES, SUBJECTS } from './options.js';
+import { THEMES, SUBJECTS } from './options.js?v=20261203204837';
 
 const FONT_SCALE = { klein: 0.88, normal: 1, gross: 1.15 };
 
