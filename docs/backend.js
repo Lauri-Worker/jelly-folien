@@ -1,10 +1,10 @@
 // Browser-Version: KI über das Claude-Konto (als Claude-Artefakt) oder über einen eigenen Gemini-Schlüssel
 // (öffentliche Website). Ohne beides: Offline-Generator.
-import { THEMES, SUBJECTS, LAYOUTS } from './lib/options.js?v=20261203205747';
-import { SYSTEM, settingsText } from './lib/prompt.js?v=20261203205747';
-import { generateFallback } from './lib/fallback.js?v=20261203205747';
-import { buildPptx } from './lib/pptx.js?v=20261203205747';
-import { extractFiles } from './extract-web.js?v=20261203205747';
+import { THEMES, SUBJECTS, LAYOUTS } from './lib/options.js?v=20261203210301';
+import { SYSTEM, settingsText } from './lib/prompt.js?v=20261203210301';
+import { generateFallback } from './lib/fallback.js?v=20261203210301';
+import { buildPptx } from './lib/pptx.js?v=20261203210301';
+import { extractFiles } from './extract-web.js?v=20261203210301';
 
 const cap = (name) => (window.claude?.use ? window.claude.use(name).catch(() => null) : Promise.resolve(null));
 const samplePromise = cap('sample');
@@ -21,7 +21,8 @@ const store = {
   get: (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
   set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { /* ohne Speicher: nur für diese Sitzung */ } },
 };
-const mem = { key: store.get('jelly.geminiKey'), model: store.get('jelly.geminiModel'), models: null };
+// (alte Schlüsselnamen 'jelly.*' werden übernommen, damit ein gespeicherter Schlüssel erhalten bleibt)
+const mem = { key: store.get('presentle.geminiKey') || store.get('jelly.geminiKey'), model: store.get('presentle.geminiModel') || store.get('jelly.geminiModel'), models: null };
 
 async function geminiFetch(path, key, body) {
   let res;
@@ -68,11 +69,11 @@ export async function saveKey(key, preferred) {
   if (!models.length) throw new Error('Mit diesem Schlüssel ist kein passendes Gemini-Modell verfügbar.');
   mem.key = key; mem.models = models;
   mem.model = models.some((m) => m.id === preferred) ? preferred : (models.some((m) => m.id === mem.model) ? mem.model : models[0].id);
-  store.set('jelly.geminiKey', key); store.set('jelly.geminiModel', mem.model);
+  store.set('presentle.geminiKey', key); store.set('presentle.geminiModel', mem.model);
   return models;
 }
-export function setModel(id) { mem.model = id; store.set('jelly.geminiModel', id); }
-export function clearKey() { mem.key = ''; mem.models = null; mem.model = ''; store.set('jelly.geminiKey', ''); store.set('jelly.geminiModel', ''); }
+export function setModel(id) { mem.model = id; store.set('presentle.geminiModel', id); }
+export function clearKey() { mem.key = ''; mem.models = null; mem.model = ''; ['presentle', 'jelly'].forEach((n) => { store.set(n + '.geminiKey', ''); store.set(n + '.geminiModel', ''); }); }
 
 async function generateWithGemini(prompt, imgs) {
   const parts = [{ text: prompt }];

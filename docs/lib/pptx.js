@@ -1,5 +1,5 @@
 // Baut aus dem Foliensatz (JSON) eine echte .pptx-Datei mit dem gewählten Design.
-import { THEMES, SUBJECTS } from './options.js?v=20261203205747';
+import { THEMES, SUBJECTS } from './options.js?v=20261203210301';
 
 // Relative Leuchtdichte / Kontrast nach WCAG, um unlesbare Farbkombinationen zu vermeiden.
 function lum(hex) {
@@ -29,6 +29,7 @@ export async function buildPptx(deck, settings, images = [], logo = null, { Pptx
   pptx.title = deck.title;
   pptx.author = settings.author || '';
   pptx.subject = subj.name;
+  pptx.company = 'Erstellt mit Presentle';
 
   const M = 0.55; // Seitenrand
   const top = 1.3;

@@ -1,5 +1,5 @@
 // Gemeinsame Anweisungen für die KI (Server und Browser-Version).
-import { SUBJECTS } from './options.js?v=20261203205747';
+import { SUBJECTS } from './options.js?v=20261203210301';
 
 export const SYSTEM = `Du bist eine erfahrene Lehrkraft und Präsentationsdesignerin. Du erstellst aus Unterrichtsmaterialien einen didaktisch guten Foliensatz.
 Regeln:
